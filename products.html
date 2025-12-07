@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Inventory System</div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="users.html">User Management</a>
+        <a href="categories.html">Categories</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="sales.html">Sales</a>
+        <a href="sales-report.html">Sales Report</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="header"><div>Products</div><a href="index.html">Back to dashboard</a></header>
+      <section class="panel">
+        <div class="panel-title">Products</div>
+        <form id="product-form" class="form">
+          <input id="prod-name" class="input" placeholder="Product name" required />
+          <input id="prod-qty" type="number" class="input" placeholder="Quantity" required />
+          <input id="prod-total" type="number" step="0.01" class="input" placeholder="Total" required />
+          <input id="prod-date" type="date" class="input" required />
+        </form>
+        <div class="actions">
+          <button id="add-product" class="btn">Add</button>
+          <button id="refresh-products" class="btn outline">Refresh</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">Product List</div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Quantity</th>
+              <th>Total</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="products-body"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

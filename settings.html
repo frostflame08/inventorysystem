@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Inventory System</div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="users.html">User Management</a>
+        <a href="categories.html">Categories</a>
+        <a href="products.html">Products</a>
+        <a href="sales.html">Sales</a>
+        <a href="sales-report.html">Sales Report</a>
+        <a href="settings.html" class="active">Settings</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="header"><div>Settings</div><a href="index.html">Back to dashboard</a></header>
+      <section class="panel">
+        <div class="panel-title">Supabase</div>
+        <form id="supabase-form" class="form">
+          <input id="supabase-url" class="input" placeholder="Supabase URL" required />
+          <input id="supabase-key" class="input" placeholder="Supabase anon key" required />
+          <button id="save-supabase" class="btn">Save</button>
+          <button id="clear-supabase" class="btn outline">Clear</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-title">Camera & Scanner</div>
+        <div class="actions">
+          <button id="open-camera" class="btn secondary">Camera</button>
+          <button id="open-scanner" class="btn">Scanner</button>
+          <button id="stop-camera" class="btn outline">Stop</button>
+        </div>
+        <div class="media">
+          <video id="video" class="video" autoplay playsinline></video>
+          <canvas id="canvas" class="video"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

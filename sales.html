@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Inventory System</div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="users.html">User Management</a>
+        <a href="categories.html">Categories</a>
+        <a href="products.html">Products</a>
+        <a href="sales.html" class="active">Sales</a>
+        <a href="sales-report.html">Sales Report</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="header"><div>Sales</div><a href="index.html">Back to dashboard</a></header>
+      <section class="panel wide">
+        <div class="panel-title">Sales (Last 7 Days)</div>
+        <canvas id="sales-chart" class="chart"></canvas>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/sales_chart.js"></script>
+</body>
+</html>

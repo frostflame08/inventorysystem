@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Report</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Inventory System</div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="users.html">User Management</a>
+        <a href="categories.html">Categories</a>
+        <a href="products.html">Products</a>
+        <a href="sales.html">Sales</a>
+        <a href="sales-report.html" class="active">Sales Report</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="header"><div>Sales Report</div><a href="index.html">Back to dashboard</a></header>
+      <section class="cards" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="card card-sales">
+          <div class="card-icon">💲</div>
+          <div class="card-value" id="sales-today">0</div>
+          <div class="card-label">Sales Today</div>
+        </div>
+        <div class="card card-sales">
+          <div class="card-icon">📈</div>
+          <div class="card-value" id="sales-week">0</div>
+          <div class="card-label">Sales Last Week</div>
+        </div>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-title">Last 7 Days</div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="sales-report-body"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/sales_report.js"></script>
+</body>
+</html>
