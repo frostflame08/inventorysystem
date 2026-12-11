@@ -1,112 +1,199 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inventory System</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jethro &amp; Juliette | Wedding Invitation</title>
+  <meta name="description" content="Join Jethro and Juliette on Thursday, June 3, 2027, at Brewing Point in Quezon City." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="brand">Inventory System</div>
-      <nav class="nav">
-        <a href="index.html" class="active">Dashboard</a>
-        <a href="users.html">User Management</a>
-        <a href="categories.html">Categories</a>
-        <a href="products.html">Products</a>
-        <a href="sales.html">Sales</a>
-        <a href="sales-report.html">Sales Report</a>
-        <a href="settings.html">Settings</a>
-      </nav>
-    </aside>
-    <main class="content">
-      <header class="header">
-        <div class="date" id="current-date"></div>
-      </header>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <main>
+    <header class="masthead">
+      <div class="monogram" aria-label="Jethro and Juliette">
+        <span class="monogram-initials">J<span class="monogram-amp">&amp;</span>J</span>
+        <span class="monogram-date">est. 2024</span>
+      </div>
+      <div class="masthead-side">
+        <p>Wedding invitation <span>✦</span> Thursday, June 3, 2027</p>
+        <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play the wedding piano music">
+          <span aria-hidden="true">♫</span><span id="musicLabel">Play music</span>
+        </button>
+      </div>
+    </header>
 
-      <section class="cards">
-        <div class="card card-users">
-          <div class="card-icon">👤</div>
-          <div class="card-value" id="stat-users">0</div>
-          <div class="card-label">Users</div>
-          <a class="card-link" href="users.html" aria-label="Go to users">→</a>
-        </div>
-        <div class="card card-categories">
-          <div class="card-icon">⬛</div>
-          <div class="card-value" id="stat-categories">0</div>
-          <div class="card-label">Categories</div>
-          <a class="card-link" href="categories.html" aria-label="Go to categories">→</a>
-        </div>
-        <div class="card card-products">
-          <div class="card-icon">🛒</div>
-          <div class="card-value" id="stat-products">0</div>
-          <div class="card-label">Products</div>
-          <a class="card-link" href="products.html" aria-label="Go to products">→</a>
-        </div>
-        <div class="card card-sales">
-          <div class="card-icon">💲</div>
-          <div class="card-value" id="stat-sales">0</div>
-          <div class="card-label">Sales</div>
-          <a class="card-link" href="sales.html" aria-label="Go to sales">→</a>
-        </div>
-      </section>
+    <section class="hero" aria-labelledby="invitation-title">
+      <span class="hero-petal petal-one" aria-hidden="true">✦</span>
+      <span class="hero-petal petal-two" aria-hidden="true">❀</span>
+      <span class="hero-petal petal-three" aria-hidden="true">✧</span>
+      <div class="hero-copy floral-card floral-frame-portrait">
+        <span class="floral-overlay" aria-hidden="true"></span>
+        <p class="eyebrow"><span>✦</span> You are cordially invited</p>
+        <h1 id="invitation-title">A day for<br /><i>our forever</i></h1>
+        <div class="flourish" aria-hidden="true">❦</div>
+        <p class="invitation-text">Together with our families, we joyfully invite you to celebrate the wedding of</p>
+        <p class="couple-names">Jethro <span>&amp;</span><br />Juliette</p>
+        <p class="hero-date">Thursday <span>·</span> June 3, 2027</p>
+      </div>
 
-      <section class="panels">
-        <div class="panel">
-          <div class="panel-title">Highest Selling Products</div>
-          <table class="table">
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Total Sold</th>
-                <th>Total Quantity</th>
-              </tr>
-            </thead>
-            <tbody id="highest-selling-body"></tbody>
-          </table>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Latest Sales</div>
-          <table class="table">
-            <thead>
-              <tr>
-                <th>Product Name</th>
-                <th>Date</th>
-                <th>Total Sale</th>
-              </tr>
-            </thead>
-            <tbody id="latest-sales-body"></tbody>
-          </table>
-        </div>
-        <div class="panel">
-          <div class="panel-title">Recently Added Products</div>
-          <ul class="list" id="recently-added-list"></ul>
-        </div>
-      </section>
+      <figure class="hero-photo">
+        <img src="love.jpg" alt="Jethro and Juliette sharing a tender wedding-day moment" />
+        <figcaption>In this moment, always</figcaption>
+      </figure>
 
-      <section class="panel wide">
-        <div class="panel-title">Daily Sales</div>
-        <table class="table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Product name</th>
-              <th>Quantity sold</th>
-              <th>Total</th>
-              <th>Date</th>
-            </tr>
-          </thead>
-          <tbody id="daily-sales-body"></tbody>
-        </table>
-      </section>
-    </main>
+      <aside class="event-card floral-card floral-frame-portrait" aria-label="Wedding venue">
+        <span class="floral-overlay" aria-hidden="true"></span>
+        <div class="event-symbol" aria-hidden="true">✳</div>
+        <p class="event-label">The celebration</p>
+        <h2>Join us<br /><i>for the day</i></h2>
+        <div class="event-divider"><span>♥</span></div>
+        <p class="event-label">Venue &amp; catering</p>
+        <p class="event-venue">Brewing Point<br />Quezon City</p>
+        <button class="rsvp-button" data-open-rsvp type="button">Kindly RSVP <span>↗</span></button>
+      </aside>
+    </section>
+
+    <section class="story section-pad" id="story">
+      <div class="section-heading">
+        <p class="eyebrow"><span>01</span> Our story</p>
+        <h2>Two hearts,<br /><i>one beautiful story.</i></h2>
+      </div>
+      <div class="story-layout">
+        <figure class="story-photo">
+          <img src="images/w1.jpg" alt="Juliette embracing Jethro on their wedding day" loading="lazy" />
+          <figcaption>A moment to keep</figcaption>
+        </figure>
+        <div class="story-copy">
+          <div class="ornament" aria-hidden="true">❧</div>
+          <p>Some of life's loveliest moments are the ones we get to share. We are grateful for every step that brought us here, and can't wait to celebrate this new chapter with the people we love most.</p>
+          <p class="signature">With love, <span>Jethro &amp; Juliette</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="details section-pad" id="details">
+      <div class="section-heading centered">
+        <p class="eyebrow"><span>02</span> Wedding details</p>
+        <h2>Save the <i>date</i></h2>
+        <div class="flourish" aria-hidden="true">❦</div>
+      </div>
+      <article class="invitation-card floral-card floral-frame-landscape" aria-label="Wedding date, time, and venue">
+        <span class="floral-overlay" aria-hidden="true"></span>
+        <div class="invitation-detail">
+          <span class="invitation-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2" /><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01" /></svg>
+          </span>
+          <p class="detail-label">Save the date</p>
+          <time class="invitation-value" datetime="2027-06-03">Thursday, June 3, 2027</time>
+        </div>
+        <span class="invitation-divider" aria-hidden="true"></span>
+        <div class="invitation-detail">
+          <span class="invitation-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></svg>
+          </span>
+          <p class="detail-label">The ceremony</p>
+          <time class="invitation-value" datetime="2027-06-03T15:00:00+08:00">3:00 PM</time>
+          <p class="invitation-note">Philippine Time</p>
+        </div>
+        <span class="invitation-divider" aria-hidden="true"></span>
+        <div class="invitation-detail">
+          <span class="invitation-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M19 10.2c0 5-7 10.3-7 10.3S5 15.2 5 10.2a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.2" /></svg>
+          </span>
+          <p class="detail-label">The venue</p>
+          <p class="invitation-value">Brewing Point</p>
+          <p class="invitation-note">Quezon City</p>
+        </article>
+      </div>
+      <div class="countdown-wrap">
+        <p class="countdown-heading">Counting down to forever</p>
+        <div class="countdown" id="countdown" data-target="2027-06-03T15:00:00+08:00" role="timer" aria-label="Countdown to the wedding">
+          <div class="countdown-unit"><span data-countdown-days>0</span><span>Days</span></div>
+          <div class="countdown-unit"><span data-countdown-hours>00</span><span>Hours</span></div>
+          <div class="countdown-unit"><span data-countdown-minutes>00</span><span>Minutes</span></div>
+          <div class="countdown-unit"><span data-countdown-seconds>00</span><span>Seconds</span></div>
+        </div>
+        <p class="countdown-message" id="countdownMessage" aria-live="polite"></p>
+      </div>
+      <button class="calendar-button" id="calendarBtn" type="button"><span>＋</span> Add to calendar</button>
+    </section>
+
+    <section class="gallery section-pad" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span>03</span> A few favorite moments</p>
+        <h2 id="gallery-title">Better <i>together.</i></h2>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-photo gallery-photo-tall">
+          <button class="photo-viewer" type="button" data-lightbox aria-label="View Jethro and Juliette smiling together">
+            <img src="eyetoeye.jpg" alt="Jethro and Juliette smiling together" loading="lazy" />
+          </button>
+          <figcaption>My favorite view</figcaption>
+        </figure>
+        <figure class="gallery-photo gallery-photo-rings">
+          <button class="photo-viewer" type="button" data-lightbox aria-label="View the couple's wedding rings">
+            <img src="ring.jpg" alt="The couple's wedding rings" loading="lazy" />
+          </button>
+          <figcaption>A promise, forever</figcaption>
+        </figure>
+        <figure class="gallery-photo gallery-photo-wide">
+          <button class="photo-viewer" type="button" data-lightbox aria-label="View Jethro and Juliette embracing">
+            <img src="images/w4.jpg" alt="Jethro and Juliette embracing" loading="lazy" />
+          </button>
+          <figcaption>Just us</figcaption>
+        </figure>
+        <figure class="gallery-photo gallery-photo-details">
+          <button class="photo-viewer" type="button" data-lightbox aria-label="View the wedding welcome display">
+            <img src="images/w7.jpg" alt="The couple's wedding welcome display and celebration decor" loading="lazy" />
+          </button>
+          <figcaption>The little details</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-ornament" aria-hidden="true">❦</div>
+      <p class="eyebrow">With love, Jethro &amp; Juliette</p>
+      <h2>We can't wait<br /><i>to celebrate with you.</i></h2>
+      <button class="rsvp-button" data-open-rsvp type="button">Kindly RSVP <span>↗</span></button>
+      <p class="closing-note">Thursday, June 3, 2027 <span>·</span> Brewing Point, Quezon City</p>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="photoLightbox" aria-labelledby="lightboxCaption">
+    <button class="lightbox-close" type="button" aria-label="Close photo">×</button>
+    <figure>
+      <img id="lightboxImage" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <p class="lightbox-hint">Press Esc to close</p>
+  </dialog>
+
+  <div class="modal-backdrop" id="rsvpModal" aria-hidden="true">
+    <div class="modal floral-card floral-frame-landscape" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
+      <span class="floral-overlay" aria-hidden="true"></span>
+      <button class="close-modal" data-close-rsvp aria-label="Close RSVP form">×</button>
+      <p class="eyebrow">Your place at the table</p>
+      <h2 id="rsvpTitle">Will you join us?</h2>
+      <form id="rsvpForm">
+        <label>Your name<input type="text" name="name" placeholder="Your name" required /></label>
+        <label>Will you be there?
+          <select name="attendance" required>
+            <option value="" disabled selected>Choose one</option>
+            <option>Joyfully, yes</option>
+            <option>Sadly, I cannot</option>
+          </select>
+        </label>
+        <label>Any dietary notes? <span class="optional">Optional</span><textarea name="notes" rows="2" placeholder="Tell us anything we should know"></textarea></label>
+        <button class="rsvp-button" type="submit">Send RSVP <span>↗</span></button>
+      </form>
+      <p class="success-message" id="successMessage">Thank you. We can't wait to celebrate with you.</p>
+    </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/supabaseClient.js"></script>
-  <script src="js/app.js"></script>
-  <script>
-    document.getElementById('current-date').textContent = new Date().toLocaleString();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
